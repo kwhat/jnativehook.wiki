@@ -1,5 +1,5 @@
 ### Demo Application
-  The JNativeHook library ships with a demo application containing all available features.  https://github.com/kwhat/jnativehook/blob/master/src/java/org/jnativehook/example/NativeHookDemo.java
+  The JNativeHook library ships with a demo application containing all available features.  [src/java/org/jnativehook/example/NativeHookDemo.java](https://github.com/kwhat/jnativehook/blob/master/src/java/org/jnativehook/example/NativeHookDemo.java)
 
 
 ### Global Keyboard Listener
