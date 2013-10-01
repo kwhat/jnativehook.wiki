@@ -1,4 +1,3 @@
-
 ### Demo Application
   The JNativeHook library ships with a demo application containing all available features.  https://github.com/kwhat/jnativehook/blob/master/src/java/org/jnativehook/example/NativeHookDemo.java
 
@@ -123,8 +122,8 @@ public class GlobalMouseWheelListenerExample implements NativeMouseWheelListener
 }
 ```
 
-==Working with Swing==
-JNativeHook does *NOT* operate on the event dispatch thread.  Because Swing components are not thread safe, you *MUST* wrap access to Swing components using the [http://docs.oracle.com/javase/1.5.0/docs/api/javax/swing/SwingUtilities.html#invokeLater(java.lang.Runnable) SwingUtilities.invokeLater()] or [http://docs.oracle.com/javase/1.5.0/docs/api/java/awt/EventQueue.html#invokeLater(java.lang.Runnable) EventQueue.invokeLater()] methods.
+### Working with Swing
+JNativeHook does *NOT* operate on the event dispatch thread.  Because Swing components are not thread safe, you *MUST* wrap access to Swing components using the [test](http://www.google.com)[SwingUtilities.invokeLater()](http://docs.oracle.com/javase/1.5.0/docs/api/javax/swing/SwingUtilities.html#invokeLater(java.lang.Runnable\)) or [EventQueue.invokeLater()](http://docs.oracle.com/javase/1.5.0/docs/api/java/awt/EventQueue.html#invokeLater(java.lang.Runnable\)) methods.
 ```
 import java.awt.event.WindowEvent;
 import java.awt.event.WindowListener;
