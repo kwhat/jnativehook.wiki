@@ -6,16 +6,16 @@ The following properties enable/disable various project and platform specific op
 
 {|
   |-! **Property** !!  Type !!  Description !-|
-  |-| project.debug || bool || Configure the project with debugging options. {{{(Default: false)}}} |-|
-  |-| project.optimize || bool || Whether to optimize the build. {{{(Default: true)}}} |-|
-  |-| project.strip || bool || Whether to strip symbols from the binary. {{{(Default: true)}}} |-|
-  |-| project.option.corefoundation || bool || Flag to enabled the {{{CoreFoundation}}} framework on OS X. {{{(Default: true)}}} |-|
-  |-| project.option.iokit || bool || Flag to enabled the {{{IOKit}}} framework on OS X. {{{(Default: true)}}} |-|
-  |-| project.option.carbon_legacy || bool || Flag to enabled legacy functionality in the {{{Carbon}}} framework on OS X. This flag is required for OS X version 10.4 and should only be used on 32-bit targets. {{{(Default: false)}}} |-|
-  |-| project.option.xkb || bool || Flag to enabled the X keyboard extension. {{{(Default: true)}}} |-|
-  |-| project.option.xt || bool || Flag to enabled the Xt library. {{{(Default: true)}}} |-|
-  |-| project.option.xf86misc || bool || Flag to enabled the xf86misc library. {{{(Default: false)}}} |-|
-  |-| project.option.xrecord_async || bool || Flag to enabled asynchronous XRecord API. *Prior to 1.1.4, disabling this option may cause XRecord to crash.* {{{(Default: false)}}} |-|
+  |-| project.debug || bool || Configure the project with debugging options. (Default: false) |-|
+  |-| project.optimize || bool || Whether to optimize the build. (Default: true) |-|
+  |-| project.strip || bool || Whether to strip symbols from the binary. (Default: true) |-|
+  |-| project.option.corefoundation || bool || Flag to enabled the CoreFoundation framework on OS X. (Default: true) |-|
+  |-| project.option.iokit || bool || Flag to enabled the IOKit framework on OS X. (Default: true) |-|
+  |-| project.option.carbon_legacy || bool || Flag to enabled legacy functionality in the Carbon framework on OS X. This flag is required for OS X version 10.4 and should only be used on 32-bit targets. (Default: false) |-|
+  |-| project.option.xkb || bool || Flag to enabled the X keyboard extension. (Default: true) |-|
+  |-| project.option.xt || bool || Flag to enabled the Xt library. (Default: true) |-|
+  |-| project.option.xf86misc || bool || Flag to enabled the xf86misc library. (Default: false) |-|
+  |-| project.option.xrecord_async || bool || Flag to enabled asynchronous XRecord API. *Prior to 1.1.4, disabling this option may cause XRecord to crash.* (Default: false) |-|
 |}
 
 ### Java Options
