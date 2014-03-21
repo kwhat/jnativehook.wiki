@@ -20,6 +20,7 @@ You may optionally use Macports to compile JNativeHook.
 `sudo port select --set gcc mp-gcc48`
 
 ## Windows
+### System Requirements
   * i586 or amd64
   * 128 MB of RAM
   * Windows 2000 - 8.1
@@ -46,10 +47,8 @@ After installing all the dependencies, you will need to add a few environment va
 Now edit the Path variable and append the following:
 `;C:\MinGW\mingw64\bin;%ANT_HOME%\bin;%JAVA_HOME%\bin`
 
-### Building
-`ant all`
-
 ## X11 Platforms (Linux/Unix/Solaris)
+### System Requirements
   * i586 or amd64
   * 64 MB of RAM
   * Ant 1.8.2-1.9.2
@@ -58,6 +57,7 @@ Now edit the Path variable and append the following:
   * x11-libs/libXt 1.0 - 1.3
   * x11-libs/libXtst 1.0 - 1.2
   * GCC 4.1 - 4.8
+
 ### Setup
 Use your package manager to install the required dependencies.  Make sure that gcc is available via the PATH variable and JAVA_HOME is set to your JDK installation path.
 
