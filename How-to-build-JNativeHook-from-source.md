@@ -61,11 +61,11 @@ Now edit the Path variable and append the following:
 ### Setup
 Use your package manager to install the required dependencies.  Make sure that gcc is available via the PATH variable and JAVA_HOME is set to your JDK installation path.
 
-### Building
-`ant all`
+## Building
+Extract source archive to a folder without spaces and run `ant all` in that folder to build a jar file.  There are several additional ant tasks available.  Run `ant -p` to display all targets along with a brief description of what they do.  If you would like to compile JNativeHook using LLVM's clang run `ant -Dant.build.native.toolchain=clang all`.
 
 ## Advanced Properties
-Several optional properties exist for customizing the build process.  The following table outlines the available ant properties.
+Several optional properties exist for customizing the build process.
 
 | Property                   | Type    | Default      | Description 
 |----------------------------|---------|--------------|------------
@@ -81,10 +81,8 @@ Several optional properties exist for customizing the build process.  The follow
 | ant.build.javac.include    | String  |              | Folder that contains the jni.h native header.  This value is normally auto-detected based on JDK/JAVA_HOME environment variable.
 | ant.build.native.arch      | String  |              | Name of the native target architecture used for organizational purposes. This value is normally auto-populated based on Ant's os.arch property. (x86, x86_64, ppc, ppc64, ~~alpha~~, ~~arm~~, ~~ia64_32~~, ~~ia64~~, ~~sparc~~)
 | ant.build.native.os        | String  |              | Name of the native target operating system used for organizational purposes. This value is normally auto-populated based on Ant's OS family and name detection. (windows, linux, darwin, ~~solaris~~, ~~freebsd~~)
-| ant.build.native.build     | String  |              | Native toolchain build prefix.
-| ant.build.native.target    | String  |              | Native toolchain build target.
-
-Extract source archive to a folder without spaces and run `ant all` in that folder to build a jar file.  There are several additional ant tasks available.  Run `ant -p` to display all targets along with a brief description of what they do.
+| ant.build.native.build     | String  |              | Native toolchain build prefix. This value is only used for cross compiler support.
+| ant.build.native.target    | String  |              | Native toolchain build target. This value is only used for cross compiler support.
 
 ## Installation
 The JNativeHook library ships with all the supported native libraries included in the jar file.  The library will attempt to identify the host operating system and extract the appropriate library to a temporary location and dynamically load it.  All that is needed for most installations is placing the jar file in the programs class path.
