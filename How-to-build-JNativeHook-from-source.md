@@ -85,6 +85,6 @@ Several optional properties exist for customizing the build process.
 | ant.build.native.target    | String  |              | Native toolchain build target. This value is only used for cross compiler support.
 
 ## Installation
-The JNativeHook library ships with all the supported native libraries included in the jar file.  The library will attempt to identify the host operating system and extract the appropriate library to a temporary location and dynamically load it.  All that is needed for most installations is placing the jar file in the programs class path.
+The JNativeHook library ships with all the supported native libraries included in the jar file.  The library will attempt to identify the host operating system and extract the appropriate library to the system's temporary directory and dynamically load it.  If you need to extract the library to an alternative location, use the Java property "jnativehook.tmpdir" to specify the new temporary path.  For most users, simply placing the jar file in the programs class path is all that is required.
 
 There may be specific circumstances where bundling the native library within the jar is undesirable.  For these situations the native library can be loaded from the java.library.path by specifying the location of the binary file.  For example, `java -Djava.library.path=/usr/lib -jar JNativeHook.jar`.  If both an external and internal library are present, the external library takes precedence.
