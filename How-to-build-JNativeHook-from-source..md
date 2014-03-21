@@ -62,8 +62,8 @@ Several optional properties exist for customizing the build process.  The follow
 |----------------------------|---------|--------------|-------------|
 | ant.build.debug            | Boolean | true         | Enable verbose console output. |
 | ant.build.javac.compiler   | Enum    | modern       | Alias for Ant's build.compiler property. (classic, modern, jikes, jvc, kjc, gcj, sj) |
-| ant.build.javac.source     | Enum    | 1.5          | Ant property for source compatibility. (1.5, 1.6, 1.7, 1.8, <X.Y>) |
-| ant.build.javac.target     | Enum    | 1.5          | Ant property for bytecode compatibility. (1.5, 1.6, 1.7, 1.8, <X.Y>) |
+| ant.build.javac.source     | Enum    | 1.5          | Ant property for source compatibility. (1.5, 1.6, 1.7, 1.8, ~~X.Y~~) |
+| ant.build.javac.target     | Enum    | 1.5          | Ant property for bytecode compatibility. (1.5, 1.6, 1.7, 1.8, ~~X.Y~~) |
 | ant.build.javac.args       | String  |              | Extra command-line arguments to pass to javac. |
 | ant.build.native.cflags    | String  | -O2 -g -pipe | Flags to pass to the native compiler. |
 | ant.build.native.ldflags   | String  |              | Flags to pass to the native linker. |
