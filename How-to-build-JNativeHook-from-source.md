@@ -33,7 +33,11 @@ Begin by downloading and installing Oracle's JDK from http://www.oracle.com/tech
 
 Next download and install Apache Ant 1.9.2 from http://ant.apache.org/bindownload.cgi.  Simply extract the archive to C:\Ant\apache-ant-1.9.2 or any other location that does not include spaces in its path.
 
-**TODO Install MSYS2**
+Now, move on to installing MSys2 and its dependencies.
+* Extract a fresh copy of msys2-base-x86_64-20131208.tar.xz to c:\msys64
+* Run `mingw64_shell.bat`
+* Close the terminal and re-launch `mingw64_shell.bat` as instructed. 
+* Run pacman -S autoconf automake gcc make pkg-config libtool mingw-w64-x86_64-gcc mingw-w64-x86_64-libtool mingw-w64-x86_64-make mingw-w64-x86_64-pkgconf
 
 After installing all the dependencies, you will need to add a few environment variables.  Open the System Properties dialog (Control Panel > System) and navigate to the Advanced tab.  Click the Environment Variables button and then locate the Environment Variables dialog.  Click the new button to add the following variables and their respective locations:
 `ANT_HOME=C:\Ant\apache-ant-1.9.2`
@@ -41,6 +45,9 @@ After installing all the dependencies, you will need to add a few environment va
 
 Now edit the Path variable and append the following:
 `;C:\MinGW\mingw64\bin;%ANT_HOME%\bin;%JAVA_HOME%\bin`
+
+### Building
+`ant all`
 
 ## X11 Platforms (Linux/Unix/Solaris)
   * i586 or amd64
@@ -54,24 +61,28 @@ Now edit the Path variable and append the following:
 ### Setup
 Use your package manager to install the required dependencies.  Make sure that gcc is available via the PATH variable and JAVA_HOME is set to your JDK installation path.
 
+### Building
+`ant all`
 
-## Building
+## Advanced Properties
 Several optional properties exist for customizing the build process.  The following table outlines the available ant properties.
 
-| Property                   | Type    | Default      | Description |
-|----------------------------|---------|--------------|-------------|
-| ant.build.debug            | Boolean | true         | Enable verbose console output. |
-| ant.build.javac.compiler   | Enum    | modern       | Alias for Ant's build.compiler property. (classic, modern, jikes, jvc, kjc, gcj, sj) |
-| ant.build.javac.source     | Enum    | 1.5          | Ant property for source compatibility. (1.5, 1.6, 1.7, 1.8, ~~X.Y~~) |
-| ant.build.javac.target     | Enum    | 1.5          | Ant property for bytecode compatibility. (1.5, 1.6, 1.7, 1.8, ~~X.Y~~) |
-| ant.build.javac.args       | String  |              | Extra command-line arguments to pass to javac. |
-| ant.build.native.cflags    | String  | -O2 -g -pipe | Flags to pass to the native compiler. |
-| ant.build.native.ldflags   | String  |              | Flags to pass to the native linker. |
-| ant.build.native.toolchain | Enum    | gcc          | The native toolchain to use.  (gcc, clang) |
-| ant.build.native.jobs      | Integer | auto         | The number of parallel jobs to run when compiling native code. |
-| ant.build.javac.include    | String  |              | Folder that contains the jni.h native header.  This value is normally auto-detected based on JDK/JAVA_HOME environment variable. |
-| ant.build.native.arch      | String  |              | Name of the native target architecture used for organizational purposes. This value is normally auto-populated based on Ant's os.arch property. (x86, x86_64, ppc, ppc64, ~~alpha~~, ~~arm~~, ~~ia64_32~~, ~~ia64~~, ~~sparc~~)|
-| ant.build.native.os        | String  |              | Name of the native target operating system used for organizational purposes. This value is normally auto-populated based on Ant's OS family and name detection. (windows, linux, darwin, ~~solaris~~, ~~freebsd~~) |
+| Property                   | Type    | Default      | Description 
+|----------------------------|---------|--------------|------------
+| ant.build.debug            | Boolean | true         | Enable verbose console output.
+| ant.build.javac.compiler   | Enum    | modern       | Alias for Ant's build.compiler property. (classic, modern, jikes, jvc, kjc, gcj, sj)
+| ant.build.javac.source     | Enum    | 1.5          | Ant property for source compatibility. (1.5, 1.6, 1.7, 1.8, ~~X.Y~~)
+| ant.build.javac.target     | Enum    | 1.5          | Ant property for bytecode compatibility. (1.5, 1.6, 1.7, 1.8, ~~X.Y~~)
+| ant.build.javac.args       | String  |              | Extra command-line arguments to pass to javac.
+| ant.build.native.cflags    | String  | -O2 -g -pipe | Flags to pass to the native compiler.
+| ant.build.native.ldflags   | String  |              | Flags to pass to the native linker.
+| ant.build.native.toolchain | Enum    | gcc          | The native toolchain to use.  (gcc, clang)
+| ant.build.native.jobs      | Integer | auto         | The number of parallel jobs to run when compiling native code.
+| ant.build.javac.include    | String  |              | Folder that contains the jni.h native header.  This value is normally auto-detected based on JDK/JAVA_HOME environment variable.
+| ant.build.native.arch      | String  |              | Name of the native target architecture used for organizational purposes. This value is normally auto-populated based on Ant's os.arch property. (x86, x86_64, ppc, ppc64, ~~alpha~~, ~~arm~~, ~~ia64_32~~, ~~ia64~~, ~~sparc~~)
+| ant.build.native.os        | String  |              | Name of the native target operating system used for organizational purposes. This value is normally auto-populated based on Ant's OS family and name detection. (windows, linux, darwin, ~~solaris~~, ~~freebsd~~)
+| ant.build.native.build     | String  |              | Native toolchain build prefix.
+| ant.build.native.target    | String  |              | Native toolchain build target.
 
 Extract source archive to a folder without spaces and run `ant all` in that folder to build a jar file.  There are several additional ant tasks available.  Run `ant -p` to display all targets along with a brief description of what they do.
 
