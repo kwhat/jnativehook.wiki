@@ -35,22 +35,26 @@ sudo port select --set gcc mp-gcc48
   * MinGW-w64
 
 ### Setup
-Begin by downloading and installing Oracle's JDK from http://www.oracle.com/technetwork/java/javase/downloads/index.html.  ~~Please be sure to manually specify a location that *does not* include spaces in the path for **both** the JDK and JRE.  For example: C:\Java\jdk1.7.0_51 and C:\Java\jre7.~~
+Begin by downloading and installing Oracle's JDK from http://www.oracle.com/technetwork/java/javase/downloads/index.html.  ~~Please be sure to manually specify a location that *does not* include spaces in the path for **both** the JDK and JRE.  For example: `C:\Java\jdk1.7.0_51` and `C:\Java\jre7`.~~
 
-Next download and install Apache Ant 1.9.2 from http://ant.apache.org/bindownload.cgi.  Simply extract the archive to C:\Ant\apache-ant-1.9.2 or any other location that does not include spaces in its path.
+Next download and install Apache Ant 1.9.2 from http://ant.apache.org/bindownload.cgi.  Simply extract the archive to `C:\Ant\apache-ant-1.9.2` or any other location that does not include spaces in its path.
 
 Now, move on to installing MSys2 and its dependencies.
 * Extract msys2-base-x86_64-20131208.tar.xz to c:\msys64
 * Run `mingw64_shell.bat`
 * Close the terminal and re-launch `mingw64_shell.bat` as instructed. 
-* Run pacman -S autoconf automake gcc make pkg-config libtool mingw-w64-x86_64-gcc mingw-w64-x86_64-libtool mingw-w64-x86_64-make mingw-w64-x86_64-pkgconf
+* Run `pacman -S autoconf automake gcc make pkg-config libtool mingw-w64-x86_64-gcc mingw-w64-x86_64-libtool mingw-w64-x86_64-make mingw-w64-x86_64-pkgconf`
 
 After installing all the dependencies, you will need to add a few environment variables.  Open the System Properties dialog (Control Panel > System) and navigate to the Advanced tab.  Click the Environment Variables button and then locate the Environment Variables dialog.  Click the new button to add the following variables and their respective locations:
-`ANT_HOME=C:\Ant\apache-ant-1.9.2`
-`JAVA_HOME=C:\Java\jdk1.7.0_51`
+```
+ANT_HOME=C:\Ant\apache-ant-1.9.2
+JAVA_HOME=C:\Java\jdk1.7.0_51
+```
 
 Now edit the Path variable and append the following:
-`;C:\MinGW\mingw64\bin;%ANT_HOME%\bin;%JAVA_HOME%\bin`
+```
+;C:\MinGW\mingw64\bin;%ANT_HOME%\bin;%JAVA_HOME%\bin
+```
 
 ## X11 Platforms (Linux/Unix/Solaris)
 ### System Requirements
