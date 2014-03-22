@@ -16,8 +16,13 @@
 Create an account at http://connect.apple.com and download and Install Xcode Tools.  If you are using 10.5 or 10.6, make sure you check the box to install "UNIX Dev Support" which will include Ant and GCC as part of the installation.
 
 You may optionally use Macports to compile JNativeHook.
-`sudo port install apache-ant`
-`sudo port select --set gcc mp-gcc48`
+```
+sudo port -d sync
+sudo port -v selfupdate
+sudo port upgrade outdated
+sudo port install pkg-config libtool apache-ant
+sudo port select --set gcc mp-gcc48
+```
 
 ## Windows
 ### System Requirements
@@ -35,7 +40,7 @@ Begin by downloading and installing Oracle's JDK from http://www.oracle.com/tech
 Next download and install Apache Ant 1.9.2 from http://ant.apache.org/bindownload.cgi.  Simply extract the archive to C:\Ant\apache-ant-1.9.2 or any other location that does not include spaces in its path.
 
 Now, move on to installing MSys2 and its dependencies.
-* Extract a fresh copy of msys2-base-x86_64-20131208.tar.xz to c:\msys64
+* Extract msys2-base-x86_64-20131208.tar.xz to c:\msys64
 * Run `mingw64_shell.bat`
 * Close the terminal and re-launch `mingw64_shell.bat` as instructed. 
 * Run pacman -S autoconf automake gcc make pkg-config libtool mingw-w64-x86_64-gcc mingw-w64-x86_64-libtool mingw-w64-x86_64-make mingw-w64-x86_64-pkgconf
