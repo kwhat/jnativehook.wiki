@@ -72,7 +72,7 @@ Now edit the Path variable and append the following:
 Use your package manager to install the required dependencies.  Make sure that gcc is available via the `PATH` variable and `JAVA_HOME` is set to your JDK installation path.
 
 ## Building
-Extract source archive to a folder without spaces and run `ant all` in that folder to build a jar file.  There are several additional ant tasks available.  Run `ant -p` to display all targets along with a brief description of what they do.  If you would like to compile JNativeHook using LLVM's clang run `ant -Dant.build.native.toolchain=clang all`.
+Extract source archive to a folder without spaces and run `ant all` in that folder to build a jar file.  There are several additional ant tasks available.  Run `ant -p` to display all targets along with a brief description of what they do.  If you would like to compile JNativeHook using LLVM's clang run `ant -Dant.build.native.toolchain=clang -Dant.build.native.compiler=clang -Dant.build.native.linker=clang all`.
 
 ## Advanced Properties
 Several optional properties exist for customizing the build process.
