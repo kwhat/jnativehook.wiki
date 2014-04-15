@@ -1,8 +1,9 @@
 ## Introduction
   JNativeHook should compile on all operating systems that support Java. Unix and Linux based systems will require the X Window System for compilation and execution.
 
+## Platform Specific Setup
 ## Apple OS X
-### System Requirements
+####System Requirements
   * i586, amd64, ppc or ppc64
   * 256 MB of RAM
   * Apple OS X 10.5 - 10.9
@@ -12,7 +13,7 @@
   * Xcode Developer Tools (10.5 - 10.6)
   * Enable Access for Assistive Devices
 
-### Setup
+#### Setup
 Create an account at http://connect.apple.com and download and Install Xcode Tools.  If you are using 10.5 or 10.6, make sure you check the box to install "UNIX Dev Support" which will include Ant and GCC as part of the installation.
 
 You may optionally use Macports to compile JNativeHook.
@@ -24,8 +25,8 @@ sudo port install pkg-config libtool apache-ant
 sudo port select --set gcc mp-gcc48
 ```
 
-## Windows
-### System Requirements
+### Windows
+#### System Requirements
   * i586 or amd64
   * 128 MB of RAM
   * Windows 2000 - 8.1
@@ -34,7 +35,7 @@ sudo port select --set gcc mp-gcc48
   * MSYS2
   * MinGW-w64
 
-### Setup
+#### Setup
 Begin by downloading and installing Oracle's JDK from http://www.oracle.com/technetwork/java/javase/downloads/index.html.  ~~Please be sure to manually specify a location that *does not* include spaces in the path for **both** the JDK and JRE.  For example: `C:\Java\jdk1.7.0_51` and `C:\Java\jre7`.~~
 
 Next download and install Apache Ant 1.9.2 from http://ant.apache.org/bindownload.cgi.  Simply extract the archive to `C:\Ant\apache-ant-1.9.2` or any other location that does not include spaces in its path.
@@ -56,8 +57,8 @@ Now edit the Path variable and append the following:
 ;C:\MinGW\mingw64\bin;%ANT_HOME%\bin;%JAVA_HOME%\bin
 ```
 
-## X11 Platforms (Linux/Unix/Solaris)
-### System Requirements
+### X11 Platforms (Linux/Unix/Solaris)
+#### System Requirements
   * i586 or amd64
   * 64 MB of RAM
   * Ant 1.8.2-1.9.2
@@ -67,8 +68,8 @@ Now edit the Path variable and append the following:
   * x11-libs/libXtst 1.0 - 1.2
   * GCC 4.1 - 4.8
 
-### Setup
-Use your package manager to install the required dependencies.  Make sure that gcc is available via the PATH variable and JAVA_HOME is set to your JDK installation path.
+#### Setup
+Use your package manager to install the required dependencies.  Make sure that gcc is available via the `PATH` variable and `JAVA_HOME` is set to your JDK installation path.
 
 ## Building
 Extract source archive to a folder without spaces and run `ant all` in that folder to build a jar file.  There are several additional ant tasks available.  Run `ant -p` to display all targets along with a brief description of what they do.  If you would like to compile JNativeHook using LLVM's clang run `ant -Dant.build.native.toolchain=clang all`.
