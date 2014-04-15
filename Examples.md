@@ -123,7 +123,7 @@ public class GlobalMouseWheelListenerExample implements NativeMouseWheelListener
 ```
 
 ### Working with Swing
-JNativeHook does *NOT* operate on the event dispatch thread.  Because Swing components are not thread safe, you *MUST* wrap access to Swing components using the [test](http://www.google.com)[SwingUtilities.invokeLater()](http://docs.oracle.com/javase/1.5.0/docs/api/javax/swing/SwingUtilities.html#invokeLater(java.lang.Runnable\)) or [EventQueue.invokeLater()](http://docs.oracle.com/javase/1.5.0/docs/api/java/awt/EventQueue.html#invokeLater(java.lang.Runnable\)) methods.
+JNativeHook does *NOT* operate on the event dispatch thread.  Because Swing components are not thread safe, you *MUST* wrap access to Swing components using the [test](http://www.google.com)[SwingUtilities.invokeLater()](http://docs.oracle.com/javase/1.5.0/docs/api/javax/swing/SwingUtilities.html#invokeLater(java.lang.Runnable)) or [EventQueue.invokeLater()](http://docs.oracle.com/javase/1.5.0/docs/api/java/awt/EventQueue.html#invokeLater(java.lang.Runnable)) methods.
 ```
 import java.awt.event.WindowEvent;
 import java.awt.event.WindowListener;
@@ -196,3 +196,6 @@ public class SwingExample extends JFrame implements NativeKeyListener, WindowLis
 	}
 }
 ```
+
+### Logging and Console Output
+As of version 1.2, JNativeHook includes an internal [Logger](http://docs.oracle.com/javase/1.5.0/docs/api/java/util/logging/Logger.html) to handle nearly all of the console output.  By default, this Logger will have a ConsoleHandler with a log level set to Level.INFO.
