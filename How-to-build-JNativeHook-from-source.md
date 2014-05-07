@@ -2,7 +2,7 @@
   JNativeHook should compile on all operating systems that support Java. Unix and Linux based systems will require the X Window System for compilation and execution.
 
 ## Platform Specific Setup
-## Apple OS X
+### Apple OS X
 ####System Requirements
   * i586, amd64, ppc or ppc64
   * 256 MB of RAM
@@ -40,7 +40,7 @@ Begin by downloading and installing Oracle's JDK from http://www.oracle.com/tech
 
 Next download and install Apache Ant 1.9.2 from http://ant.apache.org/bindownload.cgi.  Simply extract the archive to `C:\Ant\apache-ant-1.9.2` or any other location that does not include spaces in its path.
 
-Now, move on to installing MSys2 and its dependencies.
+Now, move on to downloading MSys2 from http://sourceforge.net/projects/msys2/.
 * Extract msys2-base-x86_64-20131208.tar.xz to c:\msys64
 * Run `mingw64_shell.bat`
 * Close the terminal and re-launch `mingw64_shell.bat` as instructed. 
