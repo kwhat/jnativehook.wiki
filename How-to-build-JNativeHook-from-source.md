@@ -44,7 +44,7 @@ Now, move on to downloading MSys2 from http://sourceforge.net/projects/msys2/.
 * Extract msys2-base-x86_64-20131208.tar.xz to c:\msys64
 * Run `mingw64_shell.bat`
 * Close the terminal and re-launch `mingw64_shell.bat` as instructed. 
-* Run `pacman -S autoconf automake gcc make pkg-config libtool mingw-w64-x86_64-gcc mingw-w64-x86_64-libtool mingw-w64-x86_64-make mingw-w64-x86_64-pkgconf`
+* Run `pacman -S autoconf automake make pkg-config libtool mingw-w64-x86_64-toolchain mingw-w64-x86_64-libtool mingw-w64-x86_64-pkgconf`
 
 After installing all the dependencies, you will need to add a few environment variables.  Open the System Properties dialog (Control Panel > System) and navigate to the Advanced tab.  Click the Environment Variables button and then locate the Environment Variables dialog.  Click the new button to add the following variables and their respective locations:
 ```
