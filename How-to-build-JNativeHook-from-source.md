@@ -36,7 +36,7 @@ sudo port select --set gcc mp-gcc48
   * MinGW-w64
 
 #### Setup
-Begin by downloading and installing Oracle's JDK from http://www.oracle.com/technetwork/java/javase/downloads/index.html.  ~~Please be sure to manually specify a location that *does not* include spaces in the path for **both** the JDK and JRE.  For example: `C:\Java\jdk1.7.0_51` and `C:\Java\jre7`.~~
+Begin by downloading and installing Oracle's JDK from http://www.oracle.com/technetwork/java/javase/downloads/index.html.
 
 Next download and install Apache Ant 1.9.2 from http://ant.apache.org/bindownload.cgi.  Simply extract the archive to `C:\Ant\apache-ant-1.9.2` or any other location that does not include spaces in its path.
 
