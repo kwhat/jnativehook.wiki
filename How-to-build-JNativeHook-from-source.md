@@ -43,18 +43,17 @@ Next download and install Apache Ant 1.9.2 from http://ant.apache.org/bindownloa
 Now, move on to downloading MSys2 from http://sourceforge.net/projects/msys2/.
 * Install msys2-base-x86_64-20140704.exe to c:\msys64
 * Run `mingw64_shell.bat`
-* Close the terminal and re-launch `mingw64_shell.bat` as instructed. 
 * Run `pacman -S autoconf automake make pkg-config libtool mingw-w64-x86_64-toolchain mingw-w64-x86_64-libtool mingw-w64-x86_64-pkgconf`
 
 After installing all the dependencies, you will need to add a few environment variables.  Open the System Properties dialog (Control Panel > System) and navigate to the Advanced tab.  Click the Environment Variables button and then locate the Environment Variables dialog.  Click the new button to add the following variables and their respective locations:
 ```
-ANT_HOME=C:\Ant\apache-ant-1.9.2
-JAVA_HOME=C:\Java\jdk1.7.0_51
+ANT_HOME=C:\Program Files\Apache\apache-ant-1.9.4
+JAVA_HOME=C:\Program Files\Java\jdk1.8.0_11
 ```
 
 Now edit the Path variable and append the following:
 ```
-;C:\MinGW\mingw64\bin;%ANT_HOME%\bin;%JAVA_HOME%\bin
+;%ANT_HOME%\bin;%JAVA_HOME%\bin
 ```
 
 ### X11 Platforms (Linux/Unix/Solaris)
