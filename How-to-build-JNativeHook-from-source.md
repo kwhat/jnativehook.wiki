@@ -41,7 +41,7 @@ Begin by downloading and installing Oracle's JDK from http://www.oracle.com/tech
 Next download and install Apache Ant 1.9.2 from http://ant.apache.org/bindownload.cgi.  Simply extract the archive to `C:\Ant\apache-ant-1.9.2` or any other location that does not include spaces in its path.
 
 Now, move on to downloading MSys2 from http://sourceforge.net/projects/msys2/.
-* Extract msys2-base-x86_64-20131208.tar.xz to c:\msys64
+* Install msys2-base-x86_64-20140704.exe to c:\msys64
 * Run `mingw64_shell.bat`
 * Close the terminal and re-launch `mingw64_shell.bat` as instructed. 
 * Run `pacman -S autoconf automake make pkg-config libtool mingw-w64-x86_64-toolchain mingw-w64-x86_64-libtool mingw-w64-x86_64-pkgconf`
