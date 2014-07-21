@@ -38,7 +38,7 @@ sudo port select --set gcc mp-gcc48
 #### Setup
 Begin by downloading and installing Oracle's JDK from http://www.oracle.com/technetwork/java/javase/downloads/index.html.
 
-Next download and install Apache Ant 1.9.2 from http://ant.apache.org/bindownload.cgi.  Simply extract the archive to `C:\Ant\apache-ant-1.9.2` or any other location that does not include spaces in its path.
+Next download and install Apache Ant 1.9.4 from http://ant.apache.org/bindownload.cgi.  Simply extract the archive to `C:\Program Files\Apache\apache-ant-1.9.4` or any other location.
 
 Now, move on to downloading MSys2 from http://sourceforge.net/projects/msys2/.
 * Install msys2-base-x86_64-20140704.exe to c:\msys64
