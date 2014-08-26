@@ -309,12 +309,20 @@ As of version 1.2, JNativeHook includes an internal [Logger](http://docs.oracle.
 
 **Set the log level to display warnings and errors.**
 ```
+// Clear previous logging configurations.
+LogManager.getLogManager().reset();
+
+// Get the logger for "org.jnativehook" and set the level to warning.
 Logger logger = Logger.getLogger(GlobalScreen.class.getPackage().getName());
 logger.setLevel(Level.WARNING);
 ```
 
 **Disable almost all console output.**
 ```
+// Clear previous logging configurations.
+LogManager.getLogManager().reset();
+
+// Get the logger for "org.jnativehook" and set the level to off.
 Logger logger = Logger.getLogger(GlobalScreen.class.getPackage().getName());
 logger.setLevel(Level.OFF);
 ```
