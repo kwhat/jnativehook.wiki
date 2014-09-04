@@ -27,7 +27,7 @@
  * Improved thread safety for Unix and OS X.
  * Various cleanups throughout the native code base.
 
-*JNativeHook 1.1.1 (Oct 17, 2012)*
+**JNativeHook 1.1.1 (Oct 17, 2012)**
  * Added an explicit exception if the native library was not found.
  * Added safety checks to the Windows unicode helper function.
  * Changed to a listen only tap for OS X.
