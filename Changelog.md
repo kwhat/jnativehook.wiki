@@ -9,7 +9,7 @@
  * Various cleanups throughout the native code base.
 
 **JNativeHook 1.1.3 (Jan 2, 2013)**
- * Fixed a JVM memory leak due to !NativeInputEvent objects not being garbage collected.
+ * Fixed a JVM memory leak due to NativeInputEvent objects not being garbage collected.
  * Fixed exception for assistive devices on OS X.
  * Fixed JNLP and custom class loading issues in native code.
  * Fixed mouse click events on Windows.
