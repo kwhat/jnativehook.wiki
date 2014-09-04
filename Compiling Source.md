@@ -1,22 +1,17 @@
 ## Introduction
-  JNativeHook should compile on all operating systems that support Java. Unix and Linux based systems will require the X Window System for compilation and execution.
+  JNativeHook should compile on all operating systems that support Java. Unix and Linux based systems will require the X Window System for compilation and execution.  You will need to add [JNITasks v0.1](https://github.com/kwhat/jnitasks) to your Ant class path prior to compiling.  As a convenience you can place the jar in the jnativehook/jar folder to have it automatically added to the class path for you.
 
 ## Platform Specific Setup
+Begin by downloading and installing a recent version of [Oracle's JDK](http://www.oracle.com/technetwork/java/javase/downloads/index.html) for your specific platform.
+
 ### Apple OS X
-####System Requirements
-  * i586, amd64, ppc or ppc64
-  * 256 MB of RAM
-  * Apple OS X 10.5 - 10.9
-  * Ant 1.8.2 - 1.9.2
-  * Java JDK 1.5 - 1.7
+If you wish to use the official Apple development tools, sign into http://connect.apple.com and install one of the following packages:
   * Command Line Tools for Xcode (10.7 - 10.9)
   * Xcode Developer Tools (10.5 - 10.6)
-  * Enable Access for Assistive Devices
+    * _make sure you check the box to install "UNIX Dev Support"_
 
-#### Setup
-Create an account at http://connect.apple.com and download and Install Xcode Tools.  If you are using 10.5 or 10.6, make sure you check the box to install "UNIX Dev Support" which will include Ant and GCC as part of the installation.
+You may choose to use development tools provided by [Macports](https://www.macports.org/) or [Homebrew](http://brew.sh/).
 
-You may optionally use Macports to compile JNativeHook.
 ```
 sudo port -d sync
 sudo port -v selfupdate
@@ -24,31 +19,24 @@ sudo port upgrade outdated
 sudo port install pkg-config libtool apache-ant
 sudo port select --set gcc mp-gcc48
 ```
-
 ### Windows
-#### System Requirements
-  * i586 or amd64
-  * 128 MB of RAM
-  * Windows 2000 - 8.1
-  * Ant 1.8.2-1.9.2
-  * Java JDK 1.5 - 1.7
-  * MSYS2
-  * MinGW-w64
-
-#### Setup
-Begin by downloading and installing Oracle's JDK from http://www.oracle.com/technetwork/java/javase/downloads/index.html.
-
-Next download and install Apache Ant 1.9.4 from http://ant.apache.org/bindownload.cgi.  Simply extract the archive to `C:\Program Files\Apache\apache-ant-1.9.4` or any other location.
-
-Now, move on to downloading MSys2 from http://sourceforge.net/projects/msys2/.
+We will be using [MSys2](http://sourceforge.net/projects/msys2/) to compile JNativeHook because Microsoft does not provide a C99 capable compiler for the Windows platform.  
 * Install msys2-base-x86_64-20140704.exe to c:\msys64
 * Run `mingw64_shell.bat`
-* Run `pacman -S autoconf automake make pkg-config libtool mingw-w64-x86_64-toolchain mingw-w64-x86_64-libtool mingw-w64-x86_64-pkgconf`
+* Run `pacman -S autoconf automake make pkg-config libtool`
+
+If you are using 64-bit Windows, proceed by installing the x86_64 toolchain.
+`pacman -S mingw-w64-x86_64-toolchain mingw-w64-x86_64-libtool mingw-w64-x86_64-pkgconf`
+
+For 32-bit Windows, use the following:
+`pacman -S mingw-w64-i686-toolchain mingw-w64-i686-libtool mingw-w64-i686-pkgconf`
+
+Next download and install the latest version of [Apache Ant](http://ant.apache.org/bindownload.cgi).  Simply extract the archive to `C:\Program Files\Apache\apache-ant-1.9.4` or any other location.
 
 After installing all the dependencies, you will need to add a few environment variables.  Open the System Properties dialog (Control Panel > System) and navigate to the Advanced tab.  Click the Environment Variables button and then locate the Environment Variables dialog.  Click the new button to add the following variables and their respective locations:
 ```
 ANT_HOME=C:\Program Files\Apache\apache-ant-1.9.4
-JAVA_HOME=C:\Program Files\Java\jdk1.8.0_11
+JAVA_HOME=C:\Program Files\Java\jdk1.8.0_20
 ```
 
 Now edit the Path variable and append the following:
@@ -57,21 +45,10 @@ Now edit the Path variable and append the following:
 ```
 
 ### X11 Platforms (Linux/Unix/Solaris)
-#### System Requirements
-  * i586 or amd64
-  * 64 MB of RAM
-  * Ant 1.8.2-1.9.2
-  * Java JDK 1.5 - 1.7
-  * x11-libs/libX11 1.0 - 1.1
-  * x11-libs/libXt 1.0 - 1.3
-  * x11-libs/libXtst 1.0 - 1.2
-  * GCC 4.1 - 4.8
-
-#### Setup
-Use your package manager to install the required dependencies.  Make sure that gcc is available via the `PATH` variable and `JAVA_HOME` is set to your JDK installation path.
+Use your package manager to install Apache Ant, GCC and a compatible JDK.  You will also need to install libX11, libXt and libXtst.  Make sure that gcc is available via the `PATH` variable and `JAVA_HOME` is set to your JDK installation path.
 
 ## Building
-Extract source archive to a folder without spaces and run `ant all` in that folder to build a jar file.  There are several additional ant tasks available.  Run `ant -p` to display all targets along with a brief description of what they do.  If you would like to compile JNativeHook using LLVM's clang run `ant -Dant.build.native.toolchain=clang -Dant.build.native.compiler=clang -Dant.build.native.linker=clang all`.
+Extract source archive to a folder and run `ant all` in that folder to build a jar file.  There are several additional ant tasks available.  Run `ant -p` to display all targets along with a brief description of what they do.  If you would like to compile JNativeHook using LLVM's clang run `ant -Dant.build.native.toolchain=clang -Dant.build.native.compiler=clang -Dant.build.native.linker=clang all`.
 
 ## Advanced Properties
 Several optional properties exist for customizing the build process.
@@ -88,7 +65,7 @@ Several optional properties exist for customizing the build process.
 | ant.build.native.toolchain | Enum    | gcc          | The native toolchain to use.  (gcc, clang)
 | ant.build.native.jobs      | Integer | auto         | The number of parallel jobs to run when compiling native code.
 | ant.build.javac.include    | String  |              | Folder that contains the jni.h native header.  This value is normally auto-detected based on JDK/JAVA_HOME environment variable.
-| ant.build.native.arch      | String  |              | Name of the native target architecture used for organizational purposes. This value is normally auto-populated based on Ant's os.arch property. (x86, x86_64, ppc, ppc64, ~~alpha~~, ~~arm~~, ~~ia64_32~~, ~~ia64~~, ~~sparc~~)
+| ant.build.native.arch      | String  |              | Name of the native target architecture used for organizational purposes. This value is normally auto-populated based on Ant's os.arch property. (x86, x86_64, ppc, ppc64, arm, ~~alpha~~, ~~ia64_32~~, ~~ia64~~, ~~sparc~~)
 | ant.build.native.os        | String  |              | Name of the native target operating system used for organizational purposes. This value is normally auto-populated based on Ant's OS family and name detection. (windows, linux, darwin, ~~solaris~~, ~~freebsd~~)
 | ant.build.native.build     | String  |              | Native toolchain build prefix. This value is only used for cross compiler support.
 | ant.build.native.target    | String  |              | Native toolchain build target. This value is only used for cross compiler support.
