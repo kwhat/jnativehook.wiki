@@ -17,7 +17,7 @@ sudo port -d sync
 sudo port -v selfupdate
 sudo port upgrade outdated
 sudo port install pkg-config libtool apache-ant
-sudo port select --set gcc mp-gcc48
+sudo port select --set gcc mp-gcc49
 ```
 ### Windows
 We will be using [MSys2](http://sourceforge.net/projects/msys2/) to compile JNativeHook because Microsoft does not provide a C99 capable compiler for the Windows platform.  
