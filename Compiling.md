@@ -31,6 +31,9 @@ If you are using 64-bit Windows, proceed by installing the x86_64 toolchain.
 For 32-bit Windows, use the following:
 `pacman -S mingw-w64-i686-toolchain mingw-w64-i686-libtool mingw-w64-i686-pkgconf`
 
+_Please note that if you are trying cross-compile you must use the appropriate mingwXX_shell.bat for your target platform._
+
+
 Next download and install the latest version of [Apache Ant](http://ant.apache.org/bindownload.cgi).  Simply extract the archive to `C:\Program Files\Apache\apache-ant-1.9.4` or any other location.
 
 After installing all the dependencies, you will need to add a few environment variables.  Open the System Properties dialog (Control Panel > System) and navigate to the Advanced tab.  Click the Environment Variables button and then locate the Environment Variables dialog.  Click the new button to add the following variables and their respective locations:
