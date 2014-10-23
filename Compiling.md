@@ -23,6 +23,8 @@ sudo port select --set gcc mp-gcc49
 We will be using [MSys2](http://sourceforge.net/projects/msys2/) to compile JNativeHook because Microsoft does not provide a C99 capable compiler for the Windows platform.  
 * Install msys2-base-x86_64-20140704.exe to c:\msys64
 * Run `mingw64_shell.bat`
+* Run `pacman -Sy`
+* Run `pacman -Su`
 * Run `pacman -S autoconf automake make pkg-config libtool`
 
 If you are using 64-bit Windows, proceed by installing the x86_64 toolchain.
