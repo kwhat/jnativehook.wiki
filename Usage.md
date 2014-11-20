@@ -307,11 +307,8 @@ public class SwingExample extends JFrame implements NativeKeyListener, WindowLis
 ### Logging and Console Output
 As of version 1.2, JNativeHook includes an internal [Logger](http://docs.oracle.com/javase/1.5.0/docs/api/java/util/logging/Logger.html) to handle nearly all of the console output.  By default, this Logger will have a ConsoleHandler with a log level set to Level.INFO.
 
-**Set the log level to display warnings and errors.**
+**Set the log level to only display warnings and errors.**
 ```
-// Clear previous logging configurations.
-LogManager.getLogManager().reset();
-
 // Get the logger for "org.jnativehook" and set the level to warning.
 Logger logger = Logger.getLogger(GlobalScreen.class.getPackage().getName());
 logger.setLevel(Level.WARNING);
@@ -319,12 +316,22 @@ logger.setLevel(Level.WARNING);
 
 **Disable almost all console output.**
 ```
-// Clear previous logging configurations.
-LogManager.getLogManager().reset();
-
 // Get the logger for "org.jnativehook" and set the level to off.
 Logger logger = Logger.getLogger(GlobalScreen.class.getPackage().getName());
 logger.setLevel(Level.OFF);
+```
+
+**Set the log level to display everything.**
+```
+// Get the "org.jnativehook" logger and set the level
+Logger logger = Logger.getLogger(GlobalScreen.class.getPackage().getName());
+logger.setLevel(Level.ALL);
+
+// Change the level for all handlers attached to the default logger.
+Handler[] handlers = Logger.getLogger("").getHandlers();
+for (int i = 0; i < handlers.length; i++) {
+	handlers[i].setLevel(Level.ALL);
+}
 ```
 
 ### Consuming Events (Unsupported)
