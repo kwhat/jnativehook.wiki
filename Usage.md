@@ -305,7 +305,7 @@ public class SwingExample extends JFrame implements NativeKeyListener, WindowLis
 ```
 
 ### Logging and Console Output
-As of version 1.2, JNativeHook includes an internal [Logger](http://docs.oracle.com/javase/1.5.0/docs/api/java/util/logging/Logger.html) to handle nearly all of the console output.  By default, this Logger will have a ConsoleHandler with a log level set to Level.INFO.
+As of version 1.2, JNativeHook includes an internal [Logger](http://docs.oracle.com/javase/1.5.0/docs/api/java/util/logging/Logger.html) to handle nearly all of the console output.  By default, JNativeHook will use the default Logger configured by the JVM.
 
 **Set the log level to only display warnings and errors.**
 ```
