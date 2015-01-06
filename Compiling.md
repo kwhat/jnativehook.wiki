@@ -5,12 +5,9 @@
 Begin by downloading and installing a recent version of [Oracle's JDK](http://www.oracle.com/technetwork/java/javase/downloads/index.html) for your specific platform.
 
 ### Apple OS X
-If you wish to use the official Apple development tools, sign into http://connect.apple.com and install one of the following packages:
-  * Command Line Tools for Xcode (10.7 - 10.9)
-  * Xcode Developer Tools (10.5 - 10.6)
-    * _make sure you check the box to install "UNIX Dev Support"_
+I am not currently supporting building on the Apple platform because I cannot acquire the appropriate packages due to the unbelievably poor account services provided for Apple ID. Compiling on Apple hardware will work without issue, however, you are on your own for setting up the following packages: clang, libtool, autotools, pkg-config and ant.  Please note compiling with GCC is no longer supported due to the back-porting of LLVM Blocks into C frameworks beginning with version 10.10.
 
-You may choose to use development tools provided by [Macports](https://www.macports.org/) or [Homebrew](http://brew.sh/).
+You may choose to use development tools provided by [Macports](https://www.macports.org/) or [Homebrew](http://brew.sh/).  For Macports, the following commands can be used.
 
 ```
 sudo port -d sync
@@ -19,6 +16,7 @@ sudo port upgrade outdated
 sudo port install pkg-config libtool apache-ant
 sudo port select --set gcc mp-gcc49
 ```
+
 ### Windows
 We will be using [MSys2](http://sourceforge.net/projects/msys2/) to compile JNativeHook because Microsoft does not provide a C99 capable compiler for the Windows platform.  
 * Install msys2-base-x86_64-20140704.exe to c:\msys64
