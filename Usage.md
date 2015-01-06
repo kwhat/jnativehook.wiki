@@ -38,7 +38,7 @@ public class GlobalKeyListenerExample implements NativeKeyListener {
 		}
 
 		//Construct the example object and initialze native hook.
-		GlobalScreen.getInstance().addNativeKeyListener(new GlobalKeyListenerExample());
+		GlobalScreen.addNativeKeyListener(new GlobalKeyListenerExample());
 	}
 }
 ```
@@ -86,8 +86,8 @@ public class GlobalMouseListenerExample implements NativeMouseInputListener {
 		GlobalMouseListenerExample example = new GlobalMouseListenerExample();
 
 		//Add the appropriate listeners for the example object.
-		GlobalScreen.getInstance().addNativeMouseListener(example);
-		GlobalScreen.getInstance().addNativeMouseMotionListener(example);
+		GlobalScreen.addNativeMouseListener(example);
+		GlobalScreen.addNativeMouseMotionListener(example);
 	}
 }
 ```
@@ -117,7 +117,7 @@ public class GlobalMouseWheelListenerExample implements NativeMouseWheelListener
 		}
 
 		//Construct the example object and initialze native hook.
-		GlobalScreen.getInstance().addNativeMouseWheelListener(new GlobalMouseWheelListenerExample());
+		GlobalScreen.addNativeMouseWheelListener(new GlobalMouseWheelListenerExample());
 	}
 }
 ```
@@ -162,7 +162,7 @@ public class SwingExample extends JFrame implements NativeKeyListener, WindowLis
 			System.exit(1);
 		}
 
-		GlobalScreen.getInstance().addNativeKeyListener(this);
+		GlobalScreen.addNativeKeyListener(this);
 	}
 
 	public void windowClosed(WindowEvent e) {
@@ -251,10 +251,10 @@ public class ConsumeEvent implements NativeKeyListener {
 		Logger logger = Logger.getLogger(GlobalScreen.class.getPackage().getName());
 		logger.setLevel(Level.WARNING);
 
-		GlobalScreen.getInstance().setEventDispatcher(new VoidExecutorService());
+		GlobalScreen.setEventDispatcher(new VoidExecutorService());
 		GlobalScreen.registerNativeHook();
 
-		GlobalScreen.getInstance().addNativeKeyListener(this);
+		GlobalScreen.addNativeKeyListener(this);
 	}
 
 	private class VoidExecutorService extends AbstractExecutorService {
