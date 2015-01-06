@@ -5,7 +5,7 @@
 Begin by downloading and installing a recent version of [Oracle's JDK](http://www.oracle.com/technetwork/java/javase/downloads/index.html) for your specific platform.
 
 ### Apple OS X
-I am not currently supporting building on the Apple platform because I cannot acquire the appropriate packages due to the unbelievably poor account services provided for Apple ID. Compiling on Apple hardware will work without issue, however, you are on your own for setting up the following packages: clang, libtool, autotools, pkg-config and ant.  Please note compiling with GCC is no longer supported due to the back-porting of LLVM Blocks into C frameworks beginning with version 10.10. _If you are an Apple users, feel free to write up detailed instructions for your peers._
+I am not currently supporting building on the Apple platform because I cannot acquire the appropriate packages due to the unbelievably poor account services provided for Apple ID. Compiling on Apple hardware will work without issue, however, you are on your own for setting up the following packages: clang, libtool, autotools, pkg-config and ant.  Please note compiling with GCC is no longer supported due to the back-porting of LLVM Blocks into C frameworks beginning with version 10.10. _If you are an Apple user, feel free to write up detailed instructions for your peers._
 
 You may choose to use development tools provided by [Macports](https://www.macports.org/) or [Homebrew](http://brew.sh/).  For Macports, the following commands can be used to build with GCC.
 
