@@ -53,7 +53,7 @@ Now edit the Path variable and append the following:
 Use your package manager to install Apache Ant, GCC and a compatible JDK.  You will also need to install libX11, libXt and libXtst.  Make sure that gcc is available via the `PATH` variable and `JAVA_HOME` is set to your JDK installation path.
 
 ## Building
-Extract source archive to a folder and run `ant all` in that folder to build a jar file.  There are several additional ant tasks available.  Run `ant -p` to display all targets along with a brief description of what they do.  If you would like to compile JNativeHook using LLVM's clang run `ant -Dant.build.native.toolchain=clang -Dant.build.native.compiler=clang -Dant.build.native.linker=clang all`.
+Extract source archive to a folder and run `ant all` in that folder to build a jar file.  There are several additional ant tasks available.  Run `ant -p` to display all targets along with a brief description of what they do.  If you would like to compile JNativeHook using LLVM's clang run `ant -Dant.build.native.toolchain=clang all`.
 
 ## Advanced Properties
 Several optional properties exist for customizing the build process.
