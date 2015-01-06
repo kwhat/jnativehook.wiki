@@ -199,7 +199,7 @@ public class SwingExample extends JFrame implements NativeKeyListener, WindowLis
 
 
 ### Logging and Console Output
-As of version 1.2, JNativeHook includes an internal [Logger](http://docs.oracle.com/javase/1.5.0/docs/api/java/util/logging/Logger.html) to handle nearly all of the console output.  By default, JNativeHook will use the default Logger configured by the JVM.
+As of version 2.0, JNativeHook includes an internal [Logger](http://docs.oracle.com/javase/1.5.0/docs/api/java/util/logging/Logger.html) to handle nearly all of the console output.  By default, JNativeHook will use the default Logger configured by the JVM.
 
 **Set the log level to only display warnings and errors.**
 ```
@@ -229,7 +229,7 @@ for (int i = 0; i < handlers.length; i++) {
 ```
 
 ### Consuming Events (Unsupported)
-Starting with version 1.2 it is now possible to prevent event propagation by consuming native events from Java.  This behavior is currently unsupported because it is impossible to implement on X11 platforms like Unix, Linux and Solaris.  This may change in the future as Wayland begins to replace X11 as the default windowing server on these platforms.
+Starting with version 2.0 it is now possible to prevent event propagation by consuming native events from Java.  This behavior is currently unsupported because it is impossible to implement on X11 platforms like Unix, Linux and Solaris.  This may change in the future as Wayland begins to replace X11 as the default windowing server on these platforms.
 
 ```
 import org.jnativehook.GlobalScreen;
