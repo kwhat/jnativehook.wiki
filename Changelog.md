@@ -39,7 +39,7 @@
  * Fixed several invalid unicode conversions for Unix.
  * Fixed ant run target java library path.
  * Improved ant platform compatibility.
- * Removed unneeded !ActionListener from the !NativeHookDemo.
+ * Removed unneeded ActionListener from the NativeHookDemo.
  * Various cleanups throughout the native code base.
 
 **JNativeHook 1.1.0 (Sep 10, 2012)**
@@ -65,18 +65,18 @@
  * Fixed an issue with Linux mouse buttons 4 and 5.  Switched to using the standard virtual button codes for events.
  * Fixed various typo's.
  * Fixed the termination order for Unix/Linux XRecord connection.
- * Fixed an issue with the !MouseEvent constructor id for all platforms. Separate id's are required for button and motion events.
+ * Fixed an issue with the MouseEvent constructor id for all platforms. Separate id's are required for button and motion events.
  * Fixed the double event registration issue with the demo.
  * Fixed issue with Makefile error message not displaying if run outside of ant.
  * Fixed issues with null pointer VM crashes due to garbage collection for all platforms.
- * Fixed !RunLoop termination on OS X.
+ * Fixed RunLoop termination on OS X.
  * Fixed issues with the OS X button modifiers. 
  * Improved MinGW compatibility Windows.
  * Improved event delivery performance for all platforms.
  * Removed Carbon code from the keyboard rate and delay functions on OS X.
  * Removed the Carbon HIToolbox requirement for key constants on OS X.
  * Switch to async XRecord connection.
- * Switch from Carbon to !AplicationServices framework for keyboard hooking on OS X.
+ * Switch from Carbon to AplicationServices framework for keyboard hooking on OS X.
 
 **JNativeHook 1.0.1950 (Aug 30, 2011)**
  * Fixed a problem with the 32-bit OS X binary.
