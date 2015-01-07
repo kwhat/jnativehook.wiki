@@ -257,27 +257,28 @@ public class ConsumeEvent implements NativeKeyListener {
 		GlobalScreen.addNativeKeyListener(this);
 	}
 
-	private class VoidExecutorService extends AbstractExecutorService {
-		private boolean isRunning;
+	private class SwingDispatchService extends AbstractExecutorService {
+		private boolean running = false;
 
 		public VoidExecutorService() {
-			isRunning = true;
+			running = true;
 		}
 
 		public void shutdown() {
-			isRunning = false;
+			running = false;
 		}
 
 		public List<Runnable> shutdownNow() {
+			running = false;
 			return new ArrayList<Runnable>(0);
 		}
 
 		public boolean isShutdown() {
-			return !isRunning;
+			return !running;
 		}
 
 		public boolean isTerminated() {
-			return !isRunning;
+			return !running;
 		}
 
 		public boolean awaitTermination(long timeout, TimeUnit unit) throws InterruptedException {
