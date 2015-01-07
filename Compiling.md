@@ -65,6 +65,13 @@ If you would like to build for all platforms, you can add the required cross-com
     # Install toolchains for Windows targets.
     crossdev -v --target i686-w64-mingw32
     crossdev -v --target x86_64-w64-mingw32
+    
+    # Install armv6j-hf Linux toolchain
+    crossdev -v --target armv6j-hardfloat-linux-gnueabihf
+    rm /usr/armv6j-hardfloat-linux-gnueabihf/etc/portage/make.profile
+    ln -s /usr/portage/profiles/default/linux/arm/13.0 /usr/armv6j-hardfloat-linux-gnueabihf/etc/portage/make.profile
+    armv6j-hardfloat-linux-gnueabihf-emerge -av xcb-proto
+    armv6j-hardfloat-linux-gnueabihf-emerge -av libXt libXtst libXinerama
 
     # Install i686 Linux toolchain (amd64 hosts only)
     crossdev -v --target i686-pc-linux-gnu
