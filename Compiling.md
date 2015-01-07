@@ -52,6 +52,7 @@ Use your package manager to install Apache Ant, GCC and a compatible JDK.  You w
 
 ### Cross-Compiling (All Platforms)
 If you would like to build for all platforms, you can add the required cross-compilers to Gentoo Linux with the following commands as root:
+
     curl "https://raw.githubusercontent.com/kwhat/crossdev-apple-overlay/master/metadata/crossdev-apple.xml" -O /etc/layman/overlays/crossdev-apple.xml
     layman -a crossdev-apple
     layman -S
