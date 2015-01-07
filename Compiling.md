@@ -67,14 +67,14 @@ If you would like to build for all platforms, you can add the required cross-com
     crossdev -v --target x86_64-w64-mingw32
 
     # Install i686 Linux toolchain (amd64 hosts only)
-    crossdev -t i686-pc-linux-gnu
+    crossdev -v --target i686-pc-linux-gnu
     rm /usr/i686-pc-linux-gnu/etc/portage/make.profile
     ln -s /usr/portage/profiles/default/linux/x86/13.0 /usr/i686-pc-linux-gnu/etc/portage/make.profile
     i686-pc-linux-gnu-emerge -av xcb-proto
     i686-pc-linux-gnu-emerge -av libXt libXtst libXinerama
 
     # Install x86_64 Linux toolchain (x86 hosts only)
-    crossdev -t x86_64-pc-linux-gnu
+    crossdev -v --target x86_64-pc-linux-gnu
     rm /usr/x86_64-pc-linux-gnu/etc/portage/make.profile
     ln -s /usr/portage/profiles/default/linux/amd64/13.0 /usr/x86_64-pc-linux-gnu/etc/portage/make.profile
     x86_64-pc-linux-gnu-emerge -av xcb-proto
