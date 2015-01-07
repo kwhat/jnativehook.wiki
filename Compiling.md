@@ -58,7 +58,7 @@ Several optional properties exist for customizing the build process.
 
 | Property                   | Type    | Default      | Description 
 |----------------------------|---------|--------------|------------
-| ant.build.debug            | Boolean | true         | Enable verbose console output.
+| ant.build.debug            | Boolean | true         | Enable debug build.
 | ant.build.javac.compiler   | Enum    | modern       | Alias for Ant's build.compiler property. (classic, modern, jikes, jvc, kjc, gcj, sj)
 | ant.build.javac.source     | Enum    | 1.5          | Ant property for source compatibility. (1.5, 1.6, 1.7, 1.8, ~~X.Y~~)
 | ant.build.javac.target     | Enum    | 1.5          | Ant property for bytecode compatibility. (1.5, 1.6, 1.7, 1.8, ~~X.Y~~)
@@ -78,4 +78,4 @@ The JNativeHook library ships with all the supported native libraries included i
 
 There may be specific circumstances where bundling the native library within the jar is undesirable.  For these situations the native library can be loaded from the `java.library.path` by specifying the location of the binary file.  For example, `java -Djava.library.path=/usr/lib -jar JNativeHook.jar`.  If both an external and internal library are present, the external library takes precedence.
 
-For situations where custom library acquisition is required, the `jnativehook.lib.loader` property can be used to specify a class implementing `org.jnativehook.NativeLibraryLoader`.  For example, `java -Djnativehook.lib.loader=org.jnativehook.DefaultLibraryLoader -jar JNativeHook.jar`.
+For situations where custom library acquisition is required, the `jnativehook.lib.locator` property can be used to specify a class implementing `org.jnativehook.NativeLibraryLocator`.  For example, `java -Djnativehook.lib.locator=org.jnativehook.DefaultLibraryLocator -jar JNativeHook.jar`.
