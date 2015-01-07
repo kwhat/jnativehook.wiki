@@ -251,7 +251,7 @@ public class ConsumeEvent implements NativeKeyListener {
 		Logger logger = Logger.getLogger(GlobalScreen.class.getPackage().getName());
 		logger.setLevel(Level.WARNING);
 
-		GlobalScreen.setEventDispatcher(new VoidExecutorService());
+		GlobalScreen.setEventDispatcher(new VoidDispatchService());
 		GlobalScreen.registerNativeHook();
 
 		GlobalScreen.addNativeKeyListener(this);
