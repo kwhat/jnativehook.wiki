@@ -50,6 +50,34 @@ Now edit the Path variable and append the following:
 ### X11 Platforms (Linux/Unix/Solaris)
 Use your package manager to install Apache Ant, GCC and a compatible JDK.  You will also need to install libX11, libXt and libXtst.  Make sure that gcc is available via the `PATH` variable and `JAVA_HOME` is set to your JDK installation path.
 
+### Cross-Compiling (All Platforms)
+If you would like to build for all platforms, you can add the required cross-compilers to Gentoo Linux with the following commands as root:
+    curl "https://raw.githubusercontent.com/kwhat/crossdev-apple-overlay/master/metadata/crossdev-apple.xml" -O /etc/layman/overlays/crossdev-apple.xml
+    layman -a crossdev-apple
+    layman -S
+    
+    # Install toolchains for Apple targets.
+    crossdev -v --target i586-apple-darwin9
+    crossdev -v --target x86_64-apple-darwin9
+
+    # Install toolchains for Windows targets.
+    crossdev -v --target i686-w64-mingw32
+    crossdev -v --target x86_64-w64-mingw32
+
+    # Install i686 Linux toolchain (amd64 hosts only)
+    crossdev -t i686-pc-linux-gnu
+    rm /usr/i686-pc-linux-gnu/etc/portage/make.profile
+    ln -s /usr/portage/profiles/default/linux/x86/13.0 /usr/i686-pc-linux-gnu/etc/portage/make.profile
+    i686-pc-linux-gnu-emerge -av xcb-proto
+    i686-pc-linux-gnu-emerge -av libXt libXtst libXinerama
+
+    # Install x86_64 Linux toolchain (x86 hosts only)
+    crossdev -t x86_64-pc-linux-gnu
+    rm /usr/x86_64-pc-linux-gnu/etc/portage/make.profile
+    ln -s /usr/portage/profiles/default/linux/amd64/13.0 /usr/x86_64-pc-linux-gnu/etc/portage/make.profile
+    x86_64-pc-linux-gnu-emerge -av xcb-proto
+    x86_64-pc-linux-gnu-emerge -av libXt libXtst libXinerama
+
 ## Building
 Extract source archive to a folder and run `ant all` in that folder to build a jar file.  There are several additional ant tasks available.  Run `ant -p` to display all targets along with a brief description of what they do.  If you would like to compile JNativeHook using LLVM's clang run `ant -Dant.build.native.toolchain=clang all`.
 
