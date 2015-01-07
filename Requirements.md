@@ -1,4 +1,4 @@
-  * Apple OS X 10.5 - 10.9
+  * Apple OS X 10.5 - 10.10
     * i586, amd64
     * Enable Access for Assistive Devices
   * Windows 2000 - 8.1
