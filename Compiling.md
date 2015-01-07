@@ -56,6 +56,7 @@ If you would like to build for all platforms, you can add the required cross-com
     curl "https://raw.githubusercontent.com/kwhat/crossdev-apple-overlay/master/metadata/crossdev-apple.xml" -O /etc/layman/overlays/crossdev-apple.xml
     layman -a crossdev-apple
     layman -S
+    emerge -av =sys-devel/crossdev-99999999::crossdev-apple
     
     # Install toolchains for Apple targets.
     crossdev -v --target i586-apple-darwin9
