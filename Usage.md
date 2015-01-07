@@ -37,7 +37,6 @@ public class GlobalKeyListenerExample implements NativeKeyListener {
 			System.exit(1);
 		}
 
-		//Construct the example object and initialze native hook.
 		GlobalScreen.addNativeKeyListener(new GlobalKeyListenerExample());
 	}
 }
@@ -52,23 +51,23 @@ import org.jnativehook.mouse.NativeMouseInputListener;
 
 public class GlobalMouseListenerExample implements NativeMouseInputListener {
 	public void nativeMouseClicked(NativeMouseEvent e) {
-		System.out.println("Mosue Clicked: " + e.getClickCount());
+		System.out.println("Mouse Clicked: " + e.getClickCount());
 	}
 
 	public void nativeMousePressed(NativeMouseEvent e) {
-		System.out.println("Mosue Pressed: " + e.getButton());
+		System.out.println("Mouse Pressed: " + e.getButton());
 	}
 
 	public void nativeMouseReleased(NativeMouseEvent e) {
-		System.out.println("Mosue Released: " + e.getButton());
+		System.out.println("Mouse Released: " + e.getButton());
 	}
 
 	public void nativeMouseMoved(NativeMouseEvent e) {
-		System.out.println("Mosue Moved: " + e.getX() + ", " + e.getY());
+		System.out.println("Mouse Moved: " + e.getX() + ", " + e.getY());
 	}
 
 	public void nativeMouseDragged(NativeMouseEvent e) {
-		System.out.println("Mosue Dragged: " + e.getX() + ", " + e.getY());
+		System.out.println("Mouse Dragged: " + e.getX() + ", " + e.getY());
 	}
 
 	public static void main(String[] args) {
@@ -82,10 +81,10 @@ public class GlobalMouseListenerExample implements NativeMouseInputListener {
 			System.exit(1);
 		}
 
-		//Construct the example object.
+		// Construct the example object.
 		GlobalMouseListenerExample example = new GlobalMouseListenerExample();
 
-		//Add the appropriate listeners for the example object.
+		// Add the appropriate listeners.
 		GlobalScreen.addNativeMouseListener(example);
 		GlobalScreen.addNativeMouseMotionListener(example);
 	}
@@ -116,14 +115,13 @@ public class GlobalMouseWheelListenerExample implements NativeMouseWheelListener
 			System.exit(1);
 		}
 
-		//Construct the example object and initialze native hook.
 		GlobalScreen.addNativeMouseWheelListener(new GlobalMouseWheelListenerExample());
 	}
 }
 ```
 
 ### Working with Swing
-JNativeHook does *NOT* operate on the event dispatch thread.  Because Swing components are not thread safe, you *MUST* wrap access to Swing components using the [SwingUtilities.invokeLater()](http://docs.oracle.com/javase/1.5.0/docs/api/javax/swing/SwingUtilities.html#invokeLater(java.lang.Runnable)) or [EventQueue.invokeLater()](http://docs.oracle.com/javase/1.5.0/docs/api/java/awt/EventQueue.html#invokeLater(java.lang.Runnable)) methods.  As of version 2.0, the `SwingDispatchService` class maybe used to automatically use Swing's event dispatch thread for all native events.
+JNativeHook does *NOT* operate on the event dispatch thread.  Because Swing components are not thread safe, you *MUST* wrap access to Swing components using the [SwingUtilities.invokeLater()](http://docs.oracle.com/javase/1.5.0/docs/api/javax/swing/SwingUtilities.html#invokeLater(java.lang.Runnable)) or [EventQueue.invokeLater()](http://docs.oracle.com/javase/1.5.0/docs/api/java/awt/EventQueue.html#invokeLater(java.lang.Runnable)) methods.  As of version 2.0, the `SwingDispatchService` class maybe used to automatically use Swing's event dispatch thread for all native event delivery.
 
 ```
 import java.awt.event.WindowEvent;
