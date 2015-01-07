@@ -123,7 +123,7 @@ public class GlobalMouseWheelListenerExample implements NativeMouseWheelListener
 ```
 
 ### Working with Swing
-JNativeHook does *NOT* operate on the event dispatch thread.  Because Swing components are not thread safe, you *MUST* wrap access to Swing components using the [SwingUtilities.invokeLater()](http://docs.oracle.com/javase/1.5.0/docs/api/javax/swing/SwingUtilities.html#invokeLater(java.lang.Runnable)) or [EventQueue.invokeLater()](http://docs.oracle.com/javase/1.5.0/docs/api/java/awt/EventQueue.html#invokeLater(java.lang.Runnable)) methods.
+JNativeHook does *NOT* operate on the event dispatch thread.  Because Swing components are not thread safe, you *MUST* wrap access to Swing components using the [SwingUtilities.invokeLater()](http://docs.oracle.com/javase/1.5.0/docs/api/javax/swing/SwingUtilities.html#invokeLater(java.lang.Runnable)) or [EventQueue.invokeLater()](http://docs.oracle.com/javase/1.5.0/docs/api/java/awt/EventQueue.html#invokeLater(java.lang.Runnable)) methods.  As of version 2.0, the `SwingDispatchService` class maybe used to automatically use Swing's event dispatch thread for all native events.
 
 ```
 import java.awt.event.WindowEvent;
@@ -134,6 +134,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.WindowConstants;
 import org.jnativehook.GlobalScreen;
 import org.jnativehook.NativeHookException;
+import org.jnativehook.SwingDispatchService;
 import org.jnativehook.keyboard.NativeKeyEvent;
 import org.jnativehook.keyboard.NativeKeyListener;
 
