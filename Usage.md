@@ -257,7 +257,7 @@ public class ConsumeEvent implements NativeKeyListener {
 		GlobalScreen.addNativeKeyListener(this);
 	}
 
-	private class SwingDispatchService extends AbstractExecutorService {
+	private class VoidDispatchService extends AbstractExecutorService {
 		private boolean running = false;
 
 		public VoidExecutorService() {
