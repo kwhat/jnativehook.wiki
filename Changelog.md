@@ -3,7 +3,7 @@
  * Fixed 100% CPU utilization on Linux when using asynchronous XRecord API.
  * Fixed a crash when re-registering the native hook on all platforms.
  * Fixed the dead key interpretation for key typed events on Windows.
- * Improved language support for multiple locals on Windows.
+ * Improved language support for multiple locales on Windows.
  * Improved the memory utilization for the demo application.
  * Updated the demo application to allow unregistering and re-registering of the global hook.
  * Various cleanups throughout the native code base.
@@ -13,10 +13,10 @@
  * Fixed exception for assistive devices on OS X.
  * Fixed JNLP and custom class loading issues in native code.
  * Fixed mouse click events on Windows.
- * Fixed key typed events for OS X, Again.  This should prevent the TSMProcessRawKeyCode failed (-192) errors from popping up.
+ * Fixed key typed events for OS X, again.  This should prevent the TSMProcessRawKeyCode failed (-192) errors from popping up.
  * Fixed key typed events for tab, enter and number pad keys on X11 platforms.
  * Improved key char lookup for OSX.
- * Updated the author and license of the code used in !WinUnicodeHelper.
+ * Updated the author and license of the code used in WinUnicodeHelper.
 
 **JNativeHook 1.1.2 (Nov 5, 2012)**
  * Added asynchronous XRecord build option and enabled it by default for Unix.
