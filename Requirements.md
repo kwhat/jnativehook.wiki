@@ -17,5 +17,6 @@
     * libc.so.6
     * libdl.so.2
     * libuuid.so.1
+    * libXinerama.so.1
   * 256 MB of RAM
   * Java 1.5 - 1.8
