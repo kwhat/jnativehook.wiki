@@ -1,5 +1,5 @@
 ## Introduction
-  JNativeHook should compile on all operating systems that support Java. Unix and Linux based systems will require the X Window System for compilation and execution.  You will need to add [JNITasks v0.2](https://github.com/kwhat/jnitasks) to your Ant class path prior to compiling.  As a convenience you can place the jar in the `jnativehook/` folder to have it automatically added to the class path for you.
+  JNativeHook should compile on all operating systems that support Java. Unix and Linux based systems will require the X Window System for compilation and execution.  You will need to add [JNITasks v0.2](https://github.com/kwhat/jnitasks) to your Ant class path prior to compiling.  As a convenience, you can place the jar in the `jnativehook/` folder to have it automatically added to the class path for you.
 
 ## Platform Specific Setup
 Begin by downloading and installing a recent version of [Oracle's JDK](http://www.oracle.com/technetwork/java/javase/downloads/index.html) for your specific platform.
@@ -34,7 +34,7 @@ For 32-bit Windows, use the following:
 _Please note that if you are trying cross-compile you must use the appropriate mingwXX_shell.bat for your target platform._
 
 
-Next download and install the latest version of [Apache Ant](http://ant.apache.org/bindownload.cgi).  Simply extract the archive to `C:\Program Files\Apache\apache-ant-1.9.4` or any other location.
+Next, download and install the latest version of [Apache Ant](http://ant.apache.org/bindownload.cgi).  Simply extract the archive to `C:\Program Files\Apache\apache-ant-1.9.4` or any other location.
 
 After installing all the dependencies, you will need to add a few environment variables.  Open the System Properties dialog (Control Panel > System) and navigate to the Advanced tab.  Click the Environment Variables button and then locate the Environment Variables dialog.  Click the new button to add the following variables and their respective locations:
 ```
