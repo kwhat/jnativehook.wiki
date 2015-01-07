@@ -80,8 +80,8 @@
 
 **JNativeHook 1.0.1950 (Aug 30, 2011)**
  * Fixed a problem with the 32-bit OS X binary.
- * Fixed various typo's.
- * Removed unneeded -framework JavaVM for OS X targets.
+ * Fixed various typos.
+ * Removed unneeded `-framework JavaVM` for OS X targets.
  * Improved build file.
 
 **JNativeHook 1.0.1840 (May 11, 2011)**
