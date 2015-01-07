@@ -58,12 +58,12 @@
 
 **JNativeHook 1.0.2288 (Sep 23, 2011)**
  * Added button masks to all platforms for consistency.
- * Added checks for null on !GlobalScreen listener addition and removal.
+ * Added checks for null on GlobalScreen listener addition and removal.
  * Added WM_QUIT exit listener instead of isRunning boolean for Windows message loop.
  * Changed Carbon constant for the Context Menu to a user defined value in OSXKeyCodes.h.
  * Enabled sun.awt.enableExtraMouseButtons by default.
  * Fixed an issue with Linux mouse buttons 4 and 5.  Switched to using the standard virtual button codes for events.
- * Fixed various typo's.
+ * Fixed various typos.
  * Fixed the termination order for Unix/Linux XRecord connection.
  * Fixed an issue with the MouseEvent constructor id for all platforms. Separate id's are required for button and motion events.
  * Fixed the double event registration issue with the demo.
