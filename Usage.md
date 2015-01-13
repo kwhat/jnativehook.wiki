@@ -265,7 +265,7 @@ public class ConsumeEvent implements NativeKeyListener {
 	private class VoidDispatchService extends AbstractExecutorService {
 		private boolean running = false;
 
-		public VoidExecutorService() {
+		public VoidDispatchService() {
 			running = true;
 		}
 
