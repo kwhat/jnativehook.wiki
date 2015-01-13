@@ -212,6 +212,12 @@ logger.setLevel(Level.WARNING);
 // Get the logger for "org.jnativehook" and set the level to off.
 Logger logger = Logger.getLogger(GlobalScreen.class.getPackage().getName());
 logger.setLevel(Level.OFF);
+
+// Change the level for all handlers attached to the default logger.
+Handler[] handlers = Logger.getLogger("").getHandlers();
+for (int i = 0; i < handlers.length; i++) {
+	handlers[i].setLevel(Level.OFF);
+}
 ```
 
 **Set the log level to display everything.**
