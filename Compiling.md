@@ -97,12 +97,12 @@ Several optional properties exist for customizing the build process.
 
 | Property                   | Type    | Default      | Description 
 |----------------------------|---------|--------------|------------
-| ant.build.debug            | Boolean | true         | Enable debug build.
+| ant.build.debug            | Boolean | false        | Enable debug build.
 | ant.build.javac.compiler   | Enum    | modern       | Alias for Ant's build.compiler property. (classic, modern, jikes, jvc, kjc, gcj, sj)
 | ant.build.javac.source     | Enum    | 1.5          | Ant property for source compatibility. (1.5, 1.6, 1.7, 1.8, ~~X.Y~~)
 | ant.build.javac.target     | Enum    | 1.5          | Ant property for bytecode compatibility. (1.5, 1.6, 1.7, 1.8, ~~X.Y~~)
 | ant.build.javac.args       | String  |              | Extra command-line arguments to pass to javac.
-| ant.build.native.cflags    | String  | -O2 -g -pipe | Flags to pass to the native compiler.
+| ant.build.native.cflags    | String  | -O2 -pipe    | Flags to pass to the native compiler.
 | ant.build.native.ldflags   | String  |              | Flags to pass to the native linker.
 | ant.build.native.toolchain | Enum    | gcc          | The native toolchain to use.  (gcc, clang)
 | ant.build.native.jobs      | Integer | auto         | The number of parallel jobs to run when compiling native code.
