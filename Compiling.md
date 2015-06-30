@@ -87,7 +87,7 @@ If you would like to build for all platforms, you can add the required cross-com
     x86_64-pc-linux-gnu-emerge -av xcb-proto
     x86_64-pc-linux-gnu-emerge -av libXt libXtst libXinerama
 
-After installing the desired cross-toolchains, you can use the [cross_compile](https://github.com/kwhat/jnativehook/tree/cross_compile) branch for a collection of platform properties to build for. As of version 2.0, `ant -buildfile package.xml` should produce a complete distribution zip.  For 1.X, a small shell script is included to automate the process.
+After installing the desired cross-toolchains, you can use the [devops](https://github.com/kwhat/jnativehook/tree/devops) branch for a collection of platform properties to build for. As of version 2.0, `ant -buildfile package.xml` should produce a complete distribution zip.  For 1.X, a small shell script is included to automate the process.
 
 ## Building
 Extract source archive to a folder and run `ant all` in that folder to build a jar file.  There are several additional ant tasks available.  Run `ant -p` to display all targets along with a brief description of what they do.  If you would like to compile JNativeHook using LLVM's clang run `ant -Dant.build.native.toolchain=clang all`.
