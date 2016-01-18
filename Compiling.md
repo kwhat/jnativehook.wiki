@@ -1,5 +1,5 @@
 ## Introduction
-  JNativeHook should compile on all operating systems that support Java. Unix and Linux based systems will require the X Window System for compilation and execution.  You will need to add [JNITasks v0.2](https://github.com/kwhat/jnitasks) to your Ant class path prior to compiling.  As a convenience, you can place the jar in the `jnativehook/` folder to have it automatically added to the class path for you.
+JNativeHook should compile on all operating systems that support Java. Unix and Linux based systems will require the X Window System for compilation and execution.  You will need to add [JNITasks v0.2](https://github.com/kwhat/jnitasks) to your Ant class path prior to compiling.  As a convenience, you can place the jar in the `jnativehook/` folder to have it automatically added to the class path for you.
 
 ## Platform Specific Setup
 Begin by downloading and installing a recent version of [Oracle's JDK](http://www.oracle.com/technetwork/java/javase/downloads/index.html) for your specific platform.
@@ -18,7 +18,7 @@ sudo port select --set gcc mp-gcc49
 ```
 
 ### Windows
-We will be using [MSys2](http://sourceforge.net/projects/msys2/) to compile JNativeHook because Microsoft does not provide a C99 capable compiler for the Windows platform.  
+We will be using [MSys2](http://sourceforge.net/projects/msys2/) to compile JNativeHook because Microsoft does not provide a C99 capable compiler for the Windows platform.
 * Install msys2-base-x86_64-20140704.exe to c:\msys64
 * Run `mingw64_shell.bat`
 * Run `pacman -Sy`
@@ -57,7 +57,7 @@ If you would like to build for all platforms, you can add the required cross-com
     layman -a crossdev-apple
     layman -S
     emerge -av =sys-devel/crossdev-99999999::crossdev-apple
-    
+
     # Install toolchains for Apple targets.
     crossdev -v --target i586-apple-darwin9
     crossdev -v --target x86_64-apple-darwin9
@@ -65,7 +65,7 @@ If you would like to build for all platforms, you can add the required cross-com
     # Install toolchains for Windows targets.
     crossdev -v --target i686-w64-mingw32
     crossdev -v --target x86_64-w64-mingw32
-    
+
     # Install armv6j-hf Linux toolchain
     crossdev -v --target armv6j-hardfloat-linux-gnueabihf
     rm /usr/armv6j-hardfloat-linux-gnueabihf/etc/portage/make.profile
@@ -95,7 +95,7 @@ Extract source archive to a folder and run `ant all` in that folder to build a j
 ## Advanced Properties
 Several optional properties exist for customizing the build process.
 
-| Property                   | Type    | Default      | Description 
+| Property                   | Type    | Default      | Description
 |----------------------------|---------|--------------|------------
 | ant.build.debug            | Boolean | false        | Enable debug build.
 | ant.build.javac.compiler   | Enum    | modern       | Alias for Ant's build.compiler property. (classic, modern, jikes, jvc, kjc, gcj, sj)
