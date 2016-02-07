@@ -25,7 +25,7 @@ sudo port select --set gcc mp-gcc49
 
 ### Windows
 We will be using [MSys2](http://sourceforge.net/projects/msys2/) to compile JNativeHook.  As of 2015, Visual Studio has started supporting C99.  It should be possible to build JNativeHook with Visual Studio 2015 or later.  
-* Install msys2-base-x86_64-20140704.exe to c:\msys64
+* Install msys2-base-x86_64-YYYYMMDD.exe to c:\msys64
 * Run `mingw64_shell.bat`
 * Run `pacman -Sy`
 * Run `pacman -Su`
