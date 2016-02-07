@@ -31,11 +31,11 @@ We will be using [MSys2](http://sourceforge.net/projects/msys2/) to compile JNat
 * Run `pacman -Su`
 * Run `pacman -S autoconf automake make pkg-config libtool`
 
-If you are using 64-bit Windows, proceed by installing the x86_64 toolchain.
-`pacman -S mingw-w64-x86_64-toolchain mingw-w64-x86_64-libtool mingw-w64-x86_64-pkgconf`
+If you are using 64-bit Windows, proceed by installing the x86_64 toolchain:
+`pacman -S mingw-w64-x86_64-toolchain mingw-w64-x86_64-libtool  mingw-w64-x86_64-pkg-config`
 
 For 32-bit Windows, use the following:
-`pacman -S mingw-w64-i686-toolchain mingw-w64-i686-libtool mingw-w64-i686-pkgconf`
+`pacman -S mingw-w64-i686-toolchain mingw-w64-i686-libtool  mingw-w64-i686-pkg-config`
 
 _Please note that if you are trying cross-compile you must use the appropriate mingwXX_shell.bat for your target platform._
 
