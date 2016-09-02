@@ -6,7 +6,7 @@ Begin by downloading and installing a recent version of [Oracle's JDK](http://ww
 You will also need to add [JNITasks v0.2](https://github.com/kwhat/jnitasks) to your Ant class path prior to compiling.  As a convenience, you can place the jar in the `jnativehook/` folder to have it automatically added to the class path for you.
 
 ### Apple OS X
-Compiling on Apple hardware will work without issue, however, you are on your own for setting up the following packages: autotools, clang, libtool, autotools, pkg-config and ant.  Please note compiling with GCC is no longer supported due to the back-porting of LLVM Blocks into C frameworks beginning with version 10.10.
+Compiling on Apple hardware will work without issue, however, you are on your own for setting up the following packages: autotools, clang, libtool, autotools, pkgconfig and ant.  Please note compiling with GCC is no longer supported due to the back-porting of LLVM Blocks into C frameworks beginning with version 10.10.
 
 You may choose to use development tools provided by [Macports](https://www.macports.org/) or [Homebrew](http://brew.sh/).
 
@@ -14,7 +14,7 @@ You may choose to use development tools provided by [Macports](https://www.macpo
 sudo port -d sync
 sudo port -v selfupdate
 sudo port upgrade outdated
-sudo port install automake pkg-config libtool apache-ant
+sudo port install automake pkgconfig libtool apache-ant
 ```
 
 If you wish to compile with GCC.
