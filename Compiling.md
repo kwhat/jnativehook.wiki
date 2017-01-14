@@ -1,35 +1,41 @@
 ## Introduction
-JNativeHook should compile on all operating systems that support Java. Unix and Linux based systems will require the X Window System for compilation and execution.  You will need to add [JNITasks v0.2](https://github.com/kwhat/jnitasks) to your Ant class path prior to compiling.  As a convenience, you can place the jar in the `jnativehook/` folder to have it automatically added to the class path for you.
+JNativeHook should compile on all operating systems that support Java. Unix and Linux based systems will require the X Window System for compilation and execution.  
 
-## Platform Specific Setup
+## Java Dependencies
 Begin by downloading and installing a recent version of [Oracle's JDK](http://www.oracle.com/technetwork/java/javase/downloads/index.html) for your specific platform.
+You will also need to add [JNITasks v0.2](https://github.com/kwhat/jnitasks) to your Ant class path prior to compiling.  As a convenience, you can place the jar in the `jnativehook/` folder to have it automatically added to the class path for you.
 
 ### Apple OS X
-I am not currently supporting building on the Apple platform because I cannot acquire the appropriate packages due to the unbelievably poor account services provided for Apple ID. Compiling on Apple hardware will work without issue, however, you are on your own for setting up the following packages: clang, libtool, autotools, pkg-config and ant.  Please note compiling with GCC is no longer supported due to the back-porting of LLVM Blocks into C frameworks beginning with version 10.10. _If you are an Apple user, feel free to write up detailed instructions for your peers._
+Compiling on Apple hardware will work without issue, however, you are on your own for setting up the following packages: autotools, clang, libtool, autotools, pkgconfig and ant.  Please note compiling with GCC is no longer supported due to the back-porting of LLVM Blocks into C frameworks beginning with version 10.10.
 
-You may choose to use development tools provided by [Macports](https://www.macports.org/) or [Homebrew](http://brew.sh/).  For Macports, the following commands can be used to build with GCC.
+You may choose to use development tools provided by [Macports](https://www.macports.org/) or [Homebrew](http://brew.sh/).
 
 ```
 sudo port -d sync
 sudo port -v selfupdate
 sudo port upgrade outdated
-sudo port install pkg-config libtool apache-ant
+sudo port install automake pkgconfig libtool apache-ant
+```
+
+If you wish to compile with GCC.
+```
+sudo port install gcc49
 sudo port select --set gcc mp-gcc49
 ```
 
 ### Windows
-We will be using [MSys2](http://sourceforge.net/projects/msys2/) to compile JNativeHook because Microsoft does not provide a C99 capable compiler for the Windows platform.
-* Install msys2-base-x86_64-20140704.exe to c:\msys64
+We will be using [MSys2](http://sourceforge.net/projects/msys2/) to compile JNativeHook.  As of 2015, Visual Studio has started supporting C99.  It should be possible to build JNativeHook with Visual Studio 2015 or later.  
+* Install msys2-base-x86_64-YYYYMMDD.exe to c:\msys64
 * Run `mingw64_shell.bat`
 * Run `pacman -Sy`
 * Run `pacman -Su`
 * Run `pacman -S autoconf automake make pkg-config libtool`
 
-If you are using 64-bit Windows, proceed by installing the x86_64 toolchain.
-`pacman -S mingw-w64-x86_64-toolchain mingw-w64-x86_64-libtool mingw-w64-x86_64-pkgconf`
+If you are using 64-bit Windows, proceed by installing the x86_64 toolchain:
+`pacman -S mingw-w64-x86_64-toolchain mingw-w64-x86_64-libtool  mingw-w64-x86_64-pkg-config`
 
 For 32-bit Windows, use the following:
-`pacman -S mingw-w64-i686-toolchain mingw-w64-i686-libtool mingw-w64-i686-pkgconf`
+`pacman -S mingw-w64-i686-toolchain mingw-w64-i686-libtool  mingw-w64-i686-pkg-config`
 
 _Please note that if you are trying cross-compile you must use the appropriate mingwXX_shell.bat for your target platform._
 
