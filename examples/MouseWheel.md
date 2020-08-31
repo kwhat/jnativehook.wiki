@@ -1,9 +1,9 @@
 ### Global Mouse Wheel Listener
 ```java
-import org.jnativehook.GlobalScreen;
-import org.jnativehook.NativeHookException;
-import org.jnativehook.mouse.NativeMouseWheelEvent;
-import org.jnativehook.mouse.NativeMouseWheelListener;
+import GlobalScreen;
+import NativeHookException;
+import NativeMouseWheelEvent;
+import NativeMouseWheelListener;
 
 public class GlobalMouseWheelListenerExample implements NativeMouseWheelListener {
 	public void nativeMouseWheelMoved(NativeMouseWheelEvent e) {

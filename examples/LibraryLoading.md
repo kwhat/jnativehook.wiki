@@ -1,5 +1,5 @@
 ### Advanced Library Loading
-As of version 2.0, JNativeHook includes a native library loading interface called [NativeLibraryLocator](https://github.com/kwhat/jnativehook/tree/master/src/java/org/jnativehook/NativeLibraryLocator.java).
+As of version 2.0, JNativeHook includes a native library loading interface called [NativeLibraryLocator](https://github.com/kwhat/jnativehook/tree/master/src/java/com/github/kwhat/jnativehook/NativeLibraryLocator.java).
 You can implement this interface to customize what libraries are loaded, as well as where they are loaded from. 
 
 ```java

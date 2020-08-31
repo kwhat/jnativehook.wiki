@@ -2,11 +2,11 @@
 Starting with version 2.0 it is now possible to prevent event propagation by consuming native events from Java.  This behavior is currently unsupported because it is impossible to implement on X11 platforms like Unix, Linux and Solaris.  This may change in the future as Wayland begins to replace X11 as the default windowing server on these platforms.
 
 ```java
-import org.jnativehook.GlobalScreen;
-import org.jnativehook.NativeHookException;
-import org.jnativehook.NativeInputEvent;
-import org.jnativehook.keyboard.NativeKeyEvent;
-import org.jnativehook.keyboard.NativeKeyListener;
+import com.github.kwhat.jnativehook.GlobalScreen;
+import com.github.kwhat.jnativehook.NativeHookException;
+import com.github.kwhat.jnativehook.NativeInputEvent;
+import com.github.kwhat.jnativehook.keyboard.NativeKeyEvent;
+import com.github.kwhat.jnativehook.keyboard.NativeKeyListener;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;

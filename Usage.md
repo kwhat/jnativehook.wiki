@@ -1,13 +1,13 @@
 ### Demo Application
-  The JNativeHook library ships with a demo application containing all available features.  [src/java/org/jnativehook/example/NativeHookDemo.java](https://github.com/kwhat/jnativehook/blob/master/src/java/org/jnativehook/example/NativeHookDemo.java)
+The JNativeHook library ships with a demo application containing all available features.  
+[src/java/com/github/kwhat/jnativehook/example/NativeHookDemo.java](https://github.com/kwhat/jnativehook/blob/master/src/java/com/github/kwhat/jnativehook/example/NativeHookDemo.java)
 
 
 ### Global Keyboard Listener
 ```java
-import org.jnativehook.GlobalScreen;
-import org.jnativehook.NativeHookException;
-import org.jnativehook.keyboard.NativeKeyEvent;
-import org.jnativehook.keyboard.NativeKeyListener;
+import com.github.kwhat.jnativehook.GlobalScreen;
+import com.github.kwhat.jnativehook.NativeHookException;
+import com.github.kwhat.jnativehook.keyboard.NativeKeyListener;
 
 public class GlobalKeyListenerExample implements NativeKeyListener {
 	public void nativeKeyPressed(NativeKeyEvent e) {
@@ -44,10 +44,9 @@ public class GlobalKeyListenerExample implements NativeKeyListener {
 
 ### Global Mouse Listener
 ```java
-import org.jnativehook.GlobalScreen;
-import org.jnativehook.NativeHookException;
-import org.jnativehook.mouse.NativeMouseEvent;
-import org.jnativehook.mouse.NativeMouseInputListener;
+import com.github.kwhat.jnativehook.GlobalScreen;
+import com.github.kwhat.jnativehook.NativeHookException;
+import com.github.kwhat.jnativehook.mouse.NativeMouseEvent;
 
 public class GlobalMouseListenerExample implements NativeMouseInputListener {
 	public void nativeMouseClicked(NativeMouseEvent e) {
@@ -93,10 +92,10 @@ public class GlobalMouseListenerExample implements NativeMouseInputListener {
 
 ### Global Mouse Wheel Listener
 ```java
-import org.jnativehook.GlobalScreen;
-import org.jnativehook.NativeHookException;
-import org.jnativehook.mouse.NativeMouseWheelEvent;
-import org.jnativehook.mouse.NativeMouseWheelListener;
+import com.github.kwhat.jnativehook.GlobalScreen;
+import com.github.kwhat.jnativehook.NativeHookException;
+import com.github.kwhat.jnativehook.mouse.NativeMouseWheelEvent;
+import com.github.kwhat.jnativehook.mouse.NativeMouseWheelListener;
 
 public class GlobalMouseWheelListenerExample implements NativeMouseWheelListener {
 	public void nativeMouseWheelMoved(NativeMouseWheelEvent e) {
@@ -121,20 +120,25 @@ public class GlobalMouseWheelListenerExample implements NativeMouseWheelListener
 ```
 
 ### Working with Swing
-JNativeHook does *NOT* operate on the event dispatch thread.  Because Swing components are not thread safe, you *MUST* wrap access to Swing components using the [SwingUtilities.invokeLater()](http://docs.oracle.com/javase/1.5.0/docs/api/javax/swing/SwingUtilities.html#invokeLater(java.lang.Runnable)) or [EventQueue.invokeLater()](http://docs.oracle.com/javase/1.5.0/docs/api/java/awt/EventQueue.html#invokeLater(java.lang.Runnable)) methods.  As of version 2.0, the `SwingDispatchService` class maybe used to automatically use Swing's event dispatch thread for all native event delivery.
+JNativeHook does *NOT* operate on the event dispatch thread.  Because Swing components are not 
+thread safe, you *MUST* wrap access to Swing components using the 
+[SwingUtilities.invokeLater()](http://docs.oracle.com/javase/1.5.0/docs/api/javax/swing/SwingUtilities.html#invokeLater(java.lang.Runnable)) 
+or [EventQueue.invokeLater()](http://docs.oracle.com/javase/1.5.0/docs/api/java/awt/EventQueue.html#invokeLater(java.lang.Runnable)) 
+methods.  As of version 2.0, the `SwingDispatchService` class maybe used to automatically use 
+Swing's event dispatch thread for all native event delivery.
 
 ```java
+import com.github.kwhat.jnativehook.GlobalScreen;
+import com.github.kwhat.jnativehook.NativeHookException;
+import com.github.kwhat.jnativehook.dispatcher.SwingDispatchService;
+import com.github.kwhat.jnativehook.keyboard.NativeKeyEvent;
+import com.github.kwhat.jnativehook.keyboard.NativeKeyListener;
 import java.awt.event.WindowEvent;
 import java.awt.event.WindowListener;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 import javax.swing.WindowConstants;
-import org.jnativehook.GlobalScreen;
-import org.jnativehook.NativeHookException;
-import org.jnativehook.SwingDispatchService;
-import org.jnativehook.keyboard.NativeKeyEvent;
-import org.jnativehook.keyboard.NativeKeyListener;
 
 public class SwingExample extends JFrame implements NativeKeyListener, WindowListener {
 	public SwingExample() {
@@ -202,14 +206,14 @@ As of version 2.0, JNativeHook includes an internal [Logger](http://docs.oracle.
 
 **Set the log level to only display warnings and errors.**
 ```java
-// Get the logger for "org.jnativehook" and set the level to warning.
+// Get the logger for "com.github.kwhat.jnativehook" and set the level to warning.
 Logger logger = Logger.getLogger(GlobalScreen.class.getPackage().getName());
 logger.setLevel(Level.WARNING);
 ```
 
 **Disable almost all console output.**
 ```java
-// Get the logger for "org.jnativehook" and set the level to off.
+// Get the logger for "com.github.kwhat.jnativehook" and set the level to off.
 Logger logger = Logger.getLogger(GlobalScreen.class.getPackage().getName());
 logger.setLevel(Level.OFF);
 
@@ -222,7 +226,7 @@ for (int i = 0; i < handlers.length; i++) {
 
 **Set the log level to display everything.**
 ```java
-// Get the "org.jnativehook" logger and set the level
+// Get the "com.github.kwhat.jnativehook" logger and set the level
 Logger logger = Logger.getLogger(GlobalScreen.class.getPackage().getName());
 logger.setLevel(Level.ALL);
 
@@ -237,11 +241,10 @@ for (int i = 0; i < handlers.length; i++) {
 Starting with version 2.0 it is now possible to prevent event propagation by consuming native events from Java.  This behavior is currently unsupported because it is impossible to implement on X11 platforms like Unix, Linux and Solaris.  This may change in the future as Wayland begins to replace X11 as the default windowing server on these platforms.
 
 ```java
-import org.jnativehook.GlobalScreen;
-import org.jnativehook.NativeHookException;
-import org.jnativehook.NativeInputEvent;
-import org.jnativehook.keyboard.NativeKeyEvent;
-import org.jnativehook.keyboard.NativeKeyListener;
+import com.github.kwhat.jnativehook.GlobalScreen;
+import com.github.kwhat.jnativehook.NativeHookException;
+import com.github.kwhat.jnativehook.NativeInputEvent;
+import com.github.kwhat.jnativehook.keyboard.NativeKeyListener;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;

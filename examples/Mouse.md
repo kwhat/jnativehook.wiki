@@ -1,9 +1,9 @@
 ### Global Mouse Listener
 ```java
-import org.jnativehook.GlobalScreen;
-import org.jnativehook.NativeHookException;
-import org.jnativehook.mouse.NativeMouseEvent;
-import org.jnativehook.mouse.NativeMouseInputListener;
+import GlobalScreen;
+import NativeHookException;
+import NativeMouseEvent;
+import NativeMouseInputListener;
 
 public class GlobalMouseListenerExample implements NativeMouseInputListener {
 	public void nativeMouseClicked(NativeMouseEvent e) {
